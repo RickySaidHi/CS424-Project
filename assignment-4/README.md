@@ -31,13 +31,136 @@ Compared with Assignment 3's standalone scatterplot, this interface adds coordin
 Open the notebook in Jupyter with the cs424env environment activated (instructions in ipynb file) and run all cells from top to bottom. The final cell saves the interface as an HTML file. Open that file in a web browser to use the visualizations and interactive controls.
 
 ## Task 2
-
-### Title
-
-## Task 3
-
-### Title
-
-## Task 4
-
-### Title
+ 
+### Investigating Our Questions with the Interface
+ 
+We used the final interface to go back to the questions that carried through from Assignment 2, which were how occupancy changes throughout the day, whether rain affects indoor and outdoor spaces differently, and which lounges actually have open seats and tables. Our dataset has 170 visits across the seven Student Center East lounges, collected from September 28 to October 21 (semester weeks 6 to 9).
+ 
+Every number in this section can be reproduced by running `question_analysis.py` from inside the `assignment-4/analysis` folder (`cd assignment-4/analysis` then `python question_analysis.py`). It reads the same `observations_clean.csv` file as the interface and saves the tables below as CSV files in that same folder. We used the interface to explore each question and the script to check what we saw across the full dataset.
+ 
+### Question 1. Is the Midday Peak Consistent Across Lounges and Weeks?
+ 
+#### Analytical Question
+ 
+In Assignment 2, our averages showed about 20% of chairs taken in the morning, 51% at midday, and 31% in the afternoon. We wanted to know if that midday peak was a consistent pattern or if a few unusually busy visits were pulling the averages up.
+ 
+#### Analytical Process
+ 
+We started with the heatmap on chairs and both filters set to All. Then we set the semester week filter to 6 and then to 7 to see if the pattern showed up in each week on its own, since those are the only two weeks with midday and afternoon visits. Next, we clicked each lounge's morning cell and then its midday cell and hovered over the scatterplot points to compare visits from the same dates. Last, we switched the heatmap to tables and looked at the bar chart to see if the drop in open tables followed the same pattern as chairs.
+ 
+#### Finding
+ 
+Midday is the busiest period at every lounge, and it isn't caused by a handful of visits. The pattern shows up in each week separately and when we compare the same lounge on the same day.
+ 
+#### Supporting Evidence
+ 
+![Heatmap filtered to week 7 showing midday as the darkest column](images/question1_heatmap_week7.png)
+ 
+This screenshot only shows week 7, so the bar chart values differ slightly from the overall percentages below.
+ 
+| Time of day | Visits | Avg. chairs taken | Avg. tables taken | Visits with an empty table |
+| ----------- | ------ | ----------------- | ----------------- | -------------------------- |
+| Morning     | 92     | 19.8%             | 49.9%             | 91%                        |
+| Midday      | 43     | 51.0%             | 88.0%             | 58%                        |
+| Afternoon   | 35     | 31.1%             | 68.2%             | 76%                        |
+ 
+- With the week filter on 6 and then on 7, midday had the highest chair occupancy at all seven lounges in both weeks (14 out of 14 lounge and week combinations).
+- We had 43 cases where the same lounge was visited in the morning and at midday on the same day. Midday was higher in all 43, with a median increase of 30.8 percentage points.
+- The bar chart shows how this affects finding a table. Commuter Center had an empty table on every morning visit but only 2 of 7 midday visits (29%). Montgomery Lounge dropped from 46% in the morning to 17% at midday.
+ 
+#### Interpretation and Limitations
+ 
+This lines up with students filling the building between classes and around lunch, but we didn't collect class schedule data, so we can't confirm that's the reason. The peak is also weaker on some days. Every lounge on Friday, October 2 was among the nine smallest morning to midday increases, with midday only 2 to 4 points higher than morning. That was our only Friday midday walkthrough and we never collected a Friday afternoon, so we can't say if Fridays are generally quieter. Midday visits also only exist in weeks 6 and 7, so we can't tell if the peak held later in the semester. Our three time periods are also broad. All morning visits were between 8 and a little after 9 AM, and midday visits were between noon and 2 PM, so this doesn't show when within those windows the rise happens. Finally, the scatterplot helped us find one outlier, Commuter Center on the morning of October 7 at 96% of chairs taken. That's far above its usual 26% to 61% in the morning and might have been an event, but we didn't record events.
+ 
+### Question 2. Does Rain Lower Occupancy in Outdoor Spaces, Indoor Spaces, or Both?
+ 
+#### Analytical Question
+ 
+Our revised Question 2 asked if rain lowers occupancy only in outdoor spaces or in indoor spaces too. This question came from Assignment 1, where West Terrace went from 62% of chairs taken in the sun to 1.56% in the rain.
+ 
+#### Analytical Process
+ 
+We first switched the weather filter between Rain and No rain and compared the heatmap. Hovering over the scatterplot points showed that every rainy visit came from just two days, Wednesday 9/30 and Thursday 10/1, both in week 6. We also noticed that the No rain group is mostly morning visits (78 of 134), while rainy visits are spread across all three periods. That means comparing the two filters directly mixes up weather and time of day. To get a fairer comparison, we matched each rainy day with the same weekday one week later, which were sunny (Wednesday 10/7 and Thursday 10/8). In the interface, we set the week filter to 6 for the rainy days and to 7 for the sunny ones, clicked the same lounge and time period cells, and hovered over the points from those dates.
+ 
+#### Finding
+ 
+Rain didn't consistently lower occupancy, outdoors or indoors. The big West Terrace drop from Assignment 1 compared a sunny midday to a rainy afternoon, so most of it was actually a time of day difference.
+ 
+#### Supporting Evidence
+ 
+![Dashboard with the Rain filter](images/question2_rain.png)
+![Dashboard with the No rain filter](images/question2_norain.png)
+ 
+With only the weather filter applied, outdoor lounges averaged 24.9% of chairs taken on rainy visits (10 visits) and 23.8% on visits without rain (38 visits). Indoor lounges averaged 34.0% (26 visits) and 31.9% (96 visits). The matched comparisons are below.
+ 
+| Matched visits                  | Space type | Rain  | No rain | Difference |
+| ------------------------------- | ---------- | ----- | ------- | ---------- |
+| Wed morning (9/30 vs 10/7)      | Indoor     | 19.4% | 32.0%   | -12.6      |
+| Wed morning (9/30 vs 10/7)      | Outdoor    | 16.9% | 10.5%   | +6.4       |
+| Wed afternoon (9/30 vs 10/7)    | Indoor     | 31.9% | 41.2%   | -9.3       |
+| Wed afternoon (9/30 vs 10/7)    | Outdoor    | 7.8%  | 26.3%   | -18.5      |
+| Thu morning (10/1 vs 10/8)      | Indoor     | 16.1% | 15.2%   | +0.9       |
+| Thu morning (10/1 vs 10/8)      | Outdoor    | 15.3% | 10.5%   | +4.8       |
+| Thu midday (10/1 vs 10/8)       | Indoor     | 47.6% | 53.0%   | -5.4       |
+| Thu midday (10/1 vs 10/8)       | Outdoor    | 59.9% | 42.8%   | +17.1      |
+ 
+- Outdoor occupancy was higher on the rainy day in 3 of the 4 matched comparisons. Wednesday afternoon is the only one with a clear drop.
+- The 62% West Terrace visit from Assignment 1 was a sunny Tuesday midday (9/29), and the 1.56% visit was a rainy Wednesday afternoon (9/30). The sunny Wednesday afternoon one week later was only 14.1%, so the real gap at the same time of day was about 12 points, not 60.
+- On rainy Thursday midday, West Terrace had 43.0% of chairs taken compared with 30.5% on sunny Thursday midday.
+- Most of the Wednesday morning indoor drop comes from the Commuter Center outlier on 10/7 mentioned in Question 1 (96% sunny vs 30% rainy). The other indoor lounges were within 2 points.
+ 
+#### Interpretation and Limitations
+ 
+Our data doesn't show rain keeping students away from the terraces in a consistent way, and the only clear outdoor drop was one rainy afternoon. This changed how we read our own Assignment 1 result, since the time of day was doing most of the work. We should be careful with this conclusion though. Rain only happened on two back-to-back days with 36 visits total, and each matched comparison relies on a single sunny day a week later, so anything else that changed between weeks 6 and 7 is mixed in. Rainy Wednesday midday only has one visit and there's no sunny Thursday afternoon, so those comparisons couldn't be made. Our weather label also doesn't tell us how heavy the rain was or if it was actively raining at the moment we checked each terrace, and cloudy visits are grouped into No rain. So our conclusion is that rain had no consistent effect in our data, not that rain has no effect.
+ 
+### Question 3. Does Chair Occupancy Show How Hard It Is to Find a Table?
+ 
+#### Analytical Question
+ 
+In Assignment 2, we noticed that tables seemed to fill faster than chairs. For someone looking for a place to study, does chair occupancy describe how hard it is to find a spot, or do tables run out first at certain lounges?
+ 
+#### Analytical Process
+ 
+We switched the heatmap from chairs to tables and saw the Montgomery Lounge and Pier Room rows turn dark even in the morning, when their chair values were light. Clicking Montgomery's cells showed scatterplot points sitting far above the diagonal line, meaning table occupancy was much higher than chair occupancy on those visits. Clicking Inner Circle and West Terrace showed points much closer to the line. The bar chart then highlighted Montgomery across all three time periods, where it had the lowest empty table rate in every period.
+ 
+#### Finding
+ 
+At Montgomery Lounge, chair occupancy badly understates how full the room is. Every table was taken in 15 of 24 visits, even though the average visit had only 34% of its chairs taken. Pier Room shows the same pattern to a smaller degree, while at the other lounges chairs and tables fill up together.
+ 
+#### Supporting Evidence
+ 
+![Montgomery Lounge midday cell selected, with points above the diagonal and Montgomery highlighted in the bar chart](images/question3_montgomery_tables.png)
+ 
+| Lounge                    | Chairs per table | Avg. chairs taken | Avg. tables taken | Visits with an empty table | Chair and table correlation |
+| ------------------------- | ---------------- | ----------------- | ----------------- | -------------------------- | --------------------------- |
+| Montgomery Lounge         | 7.2              | 34.0%             | 88.3%             | 38%                        | 0.47                        |
+| Pier Room                 | 4.5              | 36.2%             | 85.1%             | 83%                        | 0.52                        |
+| First Floor Circle Lounge | 5.7              | 15.5%             | 49.7%             | 88%                        | 0.95                        |
+| East Terrace              | 3.0              | 34.0%             | 66.2%             | 88%                        | 0.82                        |
+| Inner Circle              | 4.0              | 18.8%             | 45.7%             | 96%                        | 0.95                        |
+| Commuter Center           | 2.3              | 55.1%             | 74.9%             | 73%                        | 0.89                        |
+| West Terrace              | 3.5              | 14.1%             | 30.6%             | 96%                        | 0.96                        |
+ 
+- Montgomery and East Terrace have the same average chair occupancy (34%), but Montgomery had an empty table in 38% of visits compared with 88% for East Terrace.
+- In 8 of Montgomery's 15 fully taken visits, fewer than 35% of chairs were taken. On the morning of October 19, all 10 tables were taken by 11 occupied seats, which is about 1.1 seats per table and 15% of chairs.
+- At most lounges, chair and table occupancy rise together (correlation of 0.82 to 0.96). At Montgomery and Pier Room it's around 0.5, so knowing how many chairs are taken tells you much less about whether a table is open.
+- Commuter Center has the highest chair occupancy overall, but Montgomery is where you're least likely to find an open table.
+ 
+#### Interpretation and Limitations
+ 
+Montgomery has the fewest tables (10) and the most chairs per table (7.2). Our scatterplot from Assignment 2 suggested students usually don't sit at a table someone else is already using, so a table built for seven ends up holding one or two people. For a student, this means the bar chart's empty table rate is a better guide than chair occupancy at Montgomery. It also answers our location question more clearly. Inner Circle and West Terrace are the most reliable places to find a table (96% of visits), and Montgomery is the least reliable even though it never looks crowded by chairs. One limitation is that our counting rules treat a backpack as an occupied seat and a table with belongings as occupied, so "seats per table" is really places that appear taken, not people. We also didn't record group sizes, so we can't confirm whether people at Montgomery were studying alone or saving space for friends, which was the question we originally wanted to ask. Pier Room's low correlation also doesn't mean it's usually full, since it still had an open table on 83% of visits. Each correlation is based on only 24 visits.
+ 
+### What Our Data Couldn't Resolve. Does Study Space Use Drop Later in the Semester?
+ 
+This question came out of what our first three questions couldn't settle. In Question 1, we could only confirm the midday peak for weeks 6 and 7, since those are the only weeks with midday and afternoon visits. In Question 2, every matched comparison put a rainy day from week 6 against a sunny day from week 7, so anything that changed between weeks was mixed into the results. In Question 3, when we sorted Montgomery Lounge's visits by chair occupancy, all four of its visits from weeks 8 and 9 were among its eight least crowded. Each of these pointed to the time of the semester as something we hadn't accounted for.
+ 
+To look into it, we stepped through the semester week filter one week at a time and noticed the morning column of the heatmap was lighter in weeks 8 and 9 than in weeks 6 and 7. That led us to ask if study space use goes down as the semester goes on, for example during and after midterms or as the weather gets colder.
+ 
+Compare only the morning column, since week 9 has no midday or afternoon visits. These screenshots show single weeks, so the values differ slightly from the combined week 6 and 7 vs week 8 and 9 averages below.
+ 
+![Dashboard filtered to week 6](images/unresolved_week6.png)
+![Dashboard filtered to week 9](images/unresolved_week9.png)
+ 
+The pattern is real in our data. Morning chair occupancy averaged 22.0% in weeks 6 and 7 (63 visits) and 15.0% in weeks 8 and 9 (29 visits), and it was lower at all seven lounges. Commuter Center had the biggest drop, from 46.1% to 29.6%. It wasn't caused by collecting at a different hour, since looking only at visits in the 8 AM hour gives almost the same result (21.8% vs 15.0%). Temperature doesn't explain it either. The average morning temperature was 60.2°F in weeks 6 and 7 and 59.1°F in weeks 8 and 9, and morning temperature and occupancy had essentially no correlation (-0.03).
+ 
+Even so, our data can't tell us why it happened or if it's a real semester trend. Assignment 1 was our main data collection phase, and once we moved on to building and evaluating visualizations in Assignments 2 and 3, our collection slowed down. Week 8 was also midterm week (October 12 to 16), which made it harder for our group to keep up full day walkthroughs and is why that week only has 8 visits, which are one full walkthrough on October 13 and one extra Commuter Center visit. After week 7 we only collected mornings, so we can't tell if the whole day got quieter or just the mornings. Midterms could also explain the drop, since students may have been studying somewhere else or keeping different schedules during midterm week and the week right after it. With only one midterm period in our data, we can't tell if the lower mornings were a midterm effect or something that would have continued. Our collection also covers just four weeks, and we didn't record campus events or room reservations, so we can't separate a semester trend from midterms or from normal week to week variation. This is the same reason we couldn't return to the temperature question we dropped in Assignment 2, since the coldest days in our data are all morning visits. Answering this would take full day collection over more of the semester along with notes on the academic calendar.
