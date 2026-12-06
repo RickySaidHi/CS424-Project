@@ -1,0 +1,8 @@
+location_label,total_chairs,total_tables,visits,chair_pct,table_pct,gap,open_table_rate,seats_per_taken_table,chairs_per_table,visits_all_tables_taken,chair_table_corr
+West Terrace,128,37,24,14.1,30.55,16.32,0.96,1.55,3.46,1,0.96
+Commuter Center,54,23,26,55.13,74.92,19.79,0.73,1.68,2.35,7,0.89
+Inner Circle,282,70,24,18.84,45.65,26.82,0.96,1.54,4.03,1,0.95
+East Terrace,78,26,24,34.03,66.19,32.16,0.88,1.49,3.0,3,0.82
+First Floor Circle Lounge,182,32,24,15.52,49.74,34.22,0.88,1.63,5.69,3,0.95
+Pier Room,116,26,24,36.24,85.1,48.85,0.83,1.89,4.46,4,0.52
+Montgomery Lounge,72,10,24,34.03,88.33,54.3,0.38,2.77,7.2,15,0.47

@@ -1,0 +1,13 @@
+weekday,time_of_day,space_type,No rain,Rain,rain_minus_no_rain
+Thursday,Afternoon,indoor,,44.2,
+Thursday,Afternoon,outdoor,,24.4,
+Thursday,Midday,indoor,53.0,47.6,-5.4
+Thursday,Midday,outdoor,42.8,59.9,17.1
+Thursday,Morning,indoor,15.2,16.1,0.9
+Thursday,Morning,outdoor,10.5,15.3,4.8
+Wednesday,Afternoon,indoor,41.2,31.9,-9.3
+Wednesday,Afternoon,outdoor,26.3,7.8,-18.5
+Wednesday,Midday,indoor,58.3,88.9,30.6
+Wednesday,Midday,outdoor,63.3,,
+Wednesday,Morning,indoor,32.0,19.4,-12.6
+Wednesday,Morning,outdoor,10.5,16.9,6.4

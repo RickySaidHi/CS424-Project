@@ -1,0 +1,4 @@
+time_of_day,chair_occupancy_pct,table_occupancy_pct,has_open_table,visits
+Morning,19.76,49.9,0.91,92
+Midday,51.05,87.97,0.58,43
+Afternoon,31.05,68.15,0.76,35

@@ -1,0 +1,15 @@
+location_label,semester_week,Morning,Midday,Afternoon,busiest_period
+Commuter Center,6,43.1,74.5,63.0,Midday
+Commuter Center,7,48.5,94.4,50.0,Midday
+East Terrace,6,30.4,55.1,28.2,Midday
+East Terrace,7,21.8,68.4,30.8,Midday
+First Floor Circle Lounge,6,8.1,21.2,20.9,Midday
+First Floor Circle Lounge,7,8.9,39.4,15.1,Midday
+Inner Circle,6,11.5,28.5,19.9,Midday
+Inner Circle,7,9.4,47.9,22.9,Midday
+Montgomery Lounge,6,24.7,54.2,46.3,Midday
+Montgomery Lounge,7,27.8,47.7,36.1,Midday
+Pier Room,6,28.0,58.9,40.8,Midday
+Pier Room,7,32.1,43.7,36.2,Midday
+West Terrace,6,9.6,37.8,8.1,Midday
+West Terrace,7,3.9,35.2,11.7,Midday

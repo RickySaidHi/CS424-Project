@@ -1,0 +1,43 @@
+weekday,time_of_day,location_label,No rain,Rain,rain_minus_no_rain
+Thursday,Afternoon,Commuter Center,,44.4,
+Thursday,Afternoon,East Terrace,,37.2,
+Thursday,Afternoon,First Floor Circle Lounge,,27.5,
+Thursday,Afternoon,Inner Circle,,30.8,
+Thursday,Afternoon,Montgomery Lounge,,68.1,
+Thursday,Afternoon,Pier Room,,50.0,
+Thursday,Afternoon,West Terrace,,11.7,
+Thursday,Midday,Commuter Center,100.0,74.1,-25.9
+Thursday,Midday,East Terrace,55.1,76.9,21.8
+Thursday,Midday,First Floor Circle Lounge,36.3,13.7,-22.6
+Thursday,Midday,Inner Circle,42.6,35.5,-7.1
+Thursday,Midday,Montgomery Lounge,43.1,52.8,9.7
+Thursday,Midday,Pier Room,43.1,62.1,19.0
+Thursday,Midday,West Terrace,30.5,43.0,12.5
+Thursday,Morning,Commuter Center,27.8,25.9,-1.9
+Thursday,Morning,East Terrace,18.0,24.4,6.4
+Thursday,Morning,First Floor Circle Lounge,3.8,9.9,6.1
+Thursday,Morning,Inner Circle,7.4,11.4,4.0
+Thursday,Morning,Montgomery Lounge,13.9,8.3,-5.6
+Thursday,Morning,Pier Room,23.3,25.0,1.7
+Thursday,Morning,West Terrace,3.1,6.2,3.1
+Wednesday,Afternoon,Commuter Center,63.0,75.9,12.9
+Wednesday,Afternoon,East Terrace,38.5,14.1,-24.4
+Wednesday,Afternoon,First Floor Circle Lounge,13.7,13.7,0.0
+Wednesday,Afternoon,Inner Circle,31.2,4.6,-26.6
+Wednesday,Afternoon,Montgomery Lounge,51.4,30.6,-20.8
+Wednesday,Afternoon,Pier Room,46.6,34.5,-12.1
+Wednesday,Afternoon,West Terrace,14.1,1.6,-12.5
+Wednesday,Midday,Commuter Center,100.0,88.9,-11.1
+Wednesday,Midday,East Terrace,82.0,,
+Wednesday,Midday,First Floor Circle Lounge,42.9,,
+Wednesday,Midday,Inner Circle,56.0,,
+Wednesday,Midday,Montgomery Lounge,45.8,,
+Wednesday,Midday,Pier Room,46.6,,
+Wednesday,Midday,West Terrace,44.5,,
+Wednesday,Morning,Commuter Center,96.3,29.6,-66.7
+Wednesday,Morning,East Terrace,18.0,30.8,12.8
+Wednesday,Morning,First Floor Circle Lounge,5.0,5.0,0.0
+Wednesday,Morning,Inner Circle,7.1,7.8,0.7
+Wednesday,Morning,Montgomery Lounge,29.2,30.6,1.4
+Wednesday,Morning,Pier Room,22.4,24.1,1.7
+Wednesday,Morning,West Terrace,3.1,3.1,0.0
